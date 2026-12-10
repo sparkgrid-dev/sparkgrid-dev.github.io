@@ -55,6 +55,10 @@ nav .links{display:flex;gap:18px;flex-wrap:wrap;margin-left:auto;font-weight:500
 .hero .wrap{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.25fr) minmax(0,.8fr);gap:32px;align-items:center;max-width:1320px}
 .hero h1{font-size:clamp(34px,4vw,56px)}
 .hero h1{text-shadow:0 0 40px #5ce1ff40}
+.me{display:inline-flex;align-items:center;gap:14px;margin-bottom:22px;padding:6px 18px 6px 6px;border-radius:999px;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(8px)}
+.me img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:50% 25%;padding:2px;background:linear-gradient(135deg,var(--lime),#c04dff);box-shadow:0 0 22px -4px #36f1e0aa;flex:none}
+.me b{display:block;font-size:16px;line-height:1.25}.me small{display:block;color:var(--mut);font-size:13.5px;margin-top:2px}
+@media(max-width:600px){.me img{width:46px;height:46px}.me b{font-size:14.5px}.me small{font-size:12.5px}}
 .hero .role,.cta-card .role{display:inline-flex;gap:8px;align-items:center;padding:6px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(8px);font-weight:600;margin-bottom:18px}
 .hero .role::before{content:"";width:8px;height:8px;border-radius:50%;background:#3dffa8;box-shadow:0 0 10px #3dffa8}
 .hero p.bio{font-size:17px;max-width:56ch;opacity:.92;margin:18px 0 24px}
@@ -225,6 +229,12 @@ textarea.fld{min-height:96px;resize:vertical}
 .mini{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:8px 12px;margin-top:8px}
 .mini button{min-height:36px;padding:0 12px;font-size:14px}
 footer{border-top:1px solid var(--line);background:var(--glass);color:#fff}footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap;align-items:center}
+footer.ft{padding-top:56px;padding-bottom:0}footer .ft-top{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:32px;align-items:start}
+.ft-brand p{color:var(--mut);margin:14px 0 16px;max-width:38ch;font-size:15px}.ft-open{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--lime);border:1px solid #36f1e040;border-radius:99px;padding:5px 12px}.ft-open i{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 8px var(--lime);animation:blink 1.6s infinite}
+.ft-col{display:flex;flex-direction:column;gap:10px;font-size:14.5px;min-width:0}.ft-col b{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:4px}.ft-col a{color:#dce7f5;text-decoration:none;overflow-wrap:anywhere}.ft-col a:hover{color:var(--lime)}
+footer .ft-bot{margin-top:44px;padding-top:18px;padding-bottom:18px;border-top:1px solid var(--line)}.ft-bot small{color:var(--mut);font-size:13px}
+@media(max-width:860px){footer .ft-top{grid-template-columns:repeat(3,minmax(0,1fr))}.ft-brand{grid-column:1/-1}}
+@media(max-width:560px){footer .ft-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ft-col:last-child{grid-column:1/-1}}
 [hidden]{display:none!important}
 .stackbox{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
 .circ{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
@@ -301,7 +311,7 @@ header.hero{overflow-x:clip}
 
 <header class="hero band" id="top"><div class="wrap">
  <div>
-  <span class="role" id="role">Vibe-coder &amp; AI product builder</span>
+  <div class="me"><img src="me.jpg" alt="Maribeth (Beth) Aguirre" width="56" height="56"><span><b>Hi, I'm Maribeth &ldquo;Beth&rdquo; Aguirre</b><small><span id="role">Vibe-coder &amp; AI product builder</span> · Based in the UAE</small></span></div>
   <h1 id="name">I ship AI products people can buy.</h1>
   <p class="bio" id="bio">I turn ideas into finished desktop products with AI-assisted coding: trading co-pilots for MetaTrader 5, an offline bilingual KPI assistant, and the launch sites and stores around them.</p>
   <div class="row">
@@ -391,7 +401,11 @@ header.hero{overflow-x:clip}
 </div></section>
 </main>
 
-<footer class="band"><div class="wrap"><span class="brand"><i></i><span id="footName">sparkgrid.dev</span></span><div class="row"><button class="btn" id="copyLink" type="button">Copy page link</button><a class="btn" href="#top">Back to top</a></div></div></footer>
+<footer class="band ft"><div class="wrap ft-top"><div class="ft-brand"><span class="brand"><i></i><span id="footName">sparkgrid.dev</span></span><p>AI products people can buy: trading co-pilots, a bilingual KPI assistant, and the sites and stores around them.</p><span class="ft-open"><i></i>Open for new builds</span></div>
+ <div class="ft-col" role="navigation" aria-label="Footer"><b>Explore</b><a href="#work">Shipped work</a><a href="#skills">Skills</a><a href="#how">How I work</a><a href="#contact">Contact</a></div>
+ <div class="ft-col"><b>Products</b><a href="https://sparkgrid-dev.github.io/goldbot-mt5" target="_blank" rel="noopener">Gold Bot</a><a href="https://sparkgrid-dev.github.io/kpi-ai-assistant" target="_blank" rel="noopener">KPI AI Assistant</a><a href="https://sparkgrid-dev.github.io/nova" target="_blank" rel="noopener">Nova Gold Desk</a></div>
+ <div class="ft-col"><b>Get in touch</b><a href="mailto:sparkgrid.dev@gmail.com">sparkgrid.dev@gmail.com</a><a href="https://www.linkedin.com/in/maribeth-aguirre-86255625a/" target="_blank" rel="noopener">LinkedIn</a><a href="https://sparkgriddev.gumroad.com" target="_blank" rel="noopener">Gumroad store</a></div></div>
+ <div class="wrap ft-bot"><small>© 2026 sparkgrid.dev · Built with AI-assisted coding</small><div class="row"><button class="btn" id="copyLink" type="button">Copy page link</button><a class="btn" href="#top">Back to top</a></div></div></footer>
 
 <script>
 {
