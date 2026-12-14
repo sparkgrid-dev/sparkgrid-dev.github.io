@@ -283,7 +283,7 @@ header.hero{overflow-x:clip}
 .live-bar a{margin-left:auto;flex:none;font-weight:600;font-size:12px;color:var(--c);text-decoration:none;padding:3px 10px;border-radius:99px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}.live-bar a:hover{background:color-mix(in srgb,var(--c) 16%,transparent)}
 .live .k-bar>i{display:none}.live .scene{margin:0;border-radius:0 0 17px 17px;border:0}.live .sc-kpi{border-radius:0 0 17px 17px;box-shadow:none}
 .hud-info{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px}.hud-info p{margin:0;flex:1 1 220px;color:var(--mut);font-size:15px}.hud-info .btn{min-height:42px;padding:0 18px;font-size:14px}
-.hero-sw .lbls{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.hero-sw .lbl{grid-template-columns:auto minmax(0,1fr);gap:9px;padding:11px 12px;border-radius:14px;align-items:center;min-height:52px}
+.hero-sw .lbls{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.hero-sw .lbl{grid-template-columns:auto minmax(0,1fr);gap:9px;padding:11px 12px;border-radius:14px;align-items:center;min-height:52px}
 .hero-sw .lbl b{font-size:12.5px;line-height:1.3}.hero-sw .lbl small,.hero-sw .lbl em{display:none}.hero-sw .lbl .dot{width:10px;height:10px}
 /* wide layouts, used when the live window has room (like each product's own desktop site) */
 @container (min-width:560px){
@@ -331,7 +331,7 @@ header.hero{overflow-x:clip}
 
 <main>
 <section class="band" id="work"><div class="wrap">
- <div class="head"><div><h2>Shipped work</h2><p>Every product here is live, with its own site, guide and checkout.</p></div><input class="search" id="q" hidden type="search" placeholder="Search projects" aria-label="Search projects"></div>
+ <div class="head"><div><h2>Shipped work</h2><p>Every product here has its own site. KPI Pilot AI is in pilot; the others are live with a guide and checkout.</p></div><input class="search" id="q" hidden type="search" placeholder="Search projects" aria-label="Search projects"></div>
  <div class="filters" id="filters" role="group" aria-label="Filter by skill"></div>
  <div class="grid" id="grid"></div>
 </div></section>
@@ -403,7 +403,7 @@ header.hero{overflow-x:clip}
 
 <footer class="band ft"><div class="wrap ft-top"><div class="ft-brand"><span class="brand"><i></i><span id="footName">sparkgrid.dev</span></span><p>AI products people can buy: trading co-pilots, a bilingual KPI assistant, and the sites and stores around them.</p><span class="ft-open"><i></i>Open for new builds</span></div>
  <div class="ft-col" role="navigation" aria-label="Footer"><b>Explore</b><a href="#work">Shipped work</a><a href="#skills">Skills</a><a href="#how">How I work</a><a href="#contact">Contact</a></div>
- <div class="ft-col"><b>Products</b><a href="https://sparkgrid-dev.github.io/goldbot-mt5" target="_blank" rel="noopener">Gold Bot</a><a href="https://sparkgrid-dev.github.io/kpi-ai-assistant" target="_blank" rel="noopener">KPI AI Assistant</a><a href="https://sparkgrid-dev.github.io/nova" target="_blank" rel="noopener">Nova Gold Desk</a></div>
+ <div class="ft-col"><b>Products</b><a href="https://sparkgrid-dev.github.io/goldbot-mt5" target="_blank" rel="noopener">Gold Bot</a><a href="https://sparkgrid-dev.github.io/kpi-ai-assistant" target="_blank" rel="noopener">KPI AI Assistant</a><a href="https://sparkgrid-dev.github.io/nova" target="_blank" rel="noopener">Nova Gold Desk</a><a href="https://sparkgrid-dev.github.io/kpi-pilot/" target="_blank" rel="noopener">KPI Pilot AI</a></div>
  <div class="ft-col"><b>Get in touch</b><a href="mailto:sparkgrid.dev@gmail.com">sparkgrid.dev@gmail.com</a><a href="https://www.linkedin.com/in/maribeth-aguirre-86255625a/" target="_blank" rel="noopener">LinkedIn</a><a href="https://sparkgriddev.gumroad.com" target="_blank" rel="noopener">Gumroad store</a></div></div>
  <div class="wrap ft-bot"><small>© 2026 sparkgrid.dev · Built with AI-assisted coding</small><div class="row"><button class="btn" id="copyLink" type="button">Copy page link</button><a class="btn" href="#top">Back to top</a></div></div></footer>
 
@@ -413,7 +413,8 @@ const DEFAULT_PROFILE={name:"I ship AI products people can buy.",role:"Vibe-code
 const DEFAULT_PROJECTS=[
 {id:"goldbot",order:1,title:"Gold Bot",tagline:"Gold scalping, on autopilot.",category:"Trading · MT5",color:"#f5b81c",url:"https://sparkgrid-dev.github.io/goldbot-mt5/",buy:"https://sparkgriddev.gumroad.com/l/goldbot",price:"$9.99 launch",cover:"covers/goldbot.png",desc:"An always-on gold co-pilot for MetaTrader 5 that reads every 1-minute candle and guards each basket with broker-side stops.",skills:["Python","MetaTrader 5","Trading automation","Risk controls","Dashboard UI","Mobile app","Windows desktop"],points:["Decides on every 1-minute candle using M1/M5 trend and wick filters","Broker-side stops, daily loss limit and profit lock","Live dashboard on PC plus PIN-protected phone app","Demo-first by default, ready-made setups from $100 accounts"]},
 {id:"kpi",order:2,title:"KPI AI Assistant",tagline:"Your KPI sheet, now it talks back.",category:"AI · Data",color:"#19d3a2",url:"https://sparkgrid-dev.github.io/kpi-ai-assistant/",buy:"https://sparkgriddev.gumroad.com/l/kpi-ai-assistant",price:"7-day free trial",cover:"covers/kpi.png",desc:"Drop in an Excel file and get a live 3D dashboard, an assistant you can ask out loud, and board-ready reports, all on your own PC.",skills:["Local AI","Voice UI","Data visualization","Arabic RTL","Report automation","Security","Windows desktop"],points:["Ask questions by voice; the assistant drives the dashboard","One-click PowerPoint, Word or PDF reports in 5 designs","Full English and Arabic, right-to-left included","Offline AI, encrypted storage, no account or tracking"]},
-{id:"nova",order:3,title:"Nova Gold Desk",tagline:"Gold, read for you.",category:"AI · Trading",color:"#a48bff",url:"https://sparkgrid-dev.github.io/nova/",buy:"https://sparkgrid-dev.github.io/nova/#pricing",price:"See plans",cover:"covers/nova.webp",desc:"An AI co-pilot that watches gold in MetaTrader 5, explains every setup in plain English and can place the trade for you.",skills:["Local AI","Voice UI","MetaTrader 5","Trading automation","Risk controls","Multilingual","Dashboard UI"],points:["H4, H1 and M15 must agree before a setup counts","Checks news, spread and stop size before every trade","Talks and listens in 32 languages","Journal logs real MT5 results; demo and strict real modes"]}];
+{id:"kpipilot",order:3,pilot:true,title:"KPI Pilot AI",tagline:"Know which KPIs need you this morning.",category:"SaaS · Data",color:"#7ee08a",theme:"cover",url:"https://sparkgrid-dev.github.io/kpi-pilot/",buy:"",price:"In pilot",cover:"covers/kpi-pilot.png",desc:"Turns the Excel KPI sheets UAE teams already use into live scorecards, forecasts and board-ready reports, in English and Arabic. Independent project, now in pilot.",skills:["Python","FastAPI","PostgreSQL","Multi-tenant SaaS","Security","Data visualization","Arabic RTL","Report automation"],points:["Excel upload to a live scorecard, by department","Forecasts, at-risk warnings and tracked actions","PDF, Excel and PowerPoint reports in 50 designs, Arabic PDF","Secure sign-in, two-step verification, each company's data kept separate"]},
+{id:"nova",order:4,title:"Nova Gold Desk",tagline:"Gold, read for you.",category:"AI · Trading",color:"#a48bff",url:"https://sparkgrid-dev.github.io/nova/",buy:"https://sparkgrid-dev.github.io/nova/#pricing",price:"See plans",cover:"covers/nova.webp",desc:"An AI co-pilot that watches gold in MetaTrader 5, explains every setup in plain English and can place the trade for you.",skills:["Local AI","Voice UI","MetaTrader 5","Trading automation","Risk controls","Multilingual","Dashboard UI"],points:["H4, H1 and M15 must agree before a setup counts","Checks news, spread and stop size before every trade","Talks and listens in 32 languages","Journal logs real MT5 results; demo and strict real modes"]}];
 let profile={...DEFAULT_PROFILE},projects=DEFAULT_PROJECTS.slice(),likeDocs=[],wall=[],reqs=[],filter="All",q="",db=null,user=null,me=null,owner=false,editing=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -484,7 +485,7 @@ function renderSkills(){
  const sk=allSkills(),n=Math.max(1,projects.length),mx=Math.max(1,...sk.map(x=>x[1]));
  $("matrix").innerHTML=sk.map(([s,c])=>`<button class="mx" type="button" data-f="${esc(s)}"><b>${esc(s)}</b><span class="lq" data-k="${esc(s)}" data-v="${(.25+.7*c/mx).toFixed(4)}"><canvas aria-hidden="true"></canvas></span><em>${c} product${c===1?"":"s"}</em></button>`).join("")||'<div class="empty">Skills appear here as projects are added.</div>';
  setupLiquid();
- $("stCount").textContent=projects.length;$("stSkills").textContent=sk.length;$("stLikes").textContent=likeDocs.reduce((a,d)=>a+(d.ids||[]).length,0);
+ $("stCount").textContent=projects.filter(p=>!p.pilot).length;$("stSkills").textContent=sk.length;$("stLikes").textContent=likeDocs.reduce((a,d)=>a+(d.ids||[]).length,0);
 }
 async function names(ids){try{return user&&ids.length?await user.profiles(ids):{}}catch(e){return{}}}
 async function renderWall(){
@@ -543,7 +544,7 @@ function renderScene(p){const v=$("hudView"),cv=cover(p);let th=themeOf(p);if(th
 function defScene(v,p,cv){v.classList.toggle("empty",!cv);
  v.innerHTML=`${cv?`<img src="${esc(cv)}" alt="${esc(p.title)} cover">`:""}<div class="scan" aria-hidden="true"></div>
  <div class="toast t1" aria-hidden="true"><span class="ey"></span><span><b>Locked on</b><span>${esc((p.title||"")+" · "+(p.category||"Project"))}</span></span></div>
- <div class="toast t2" aria-hidden="true"><span class="au">${esc(ini(p))}</span><span><b>Get it</b><span>${esc((p.price||"See site")+" · "+(p.skills||[]).length+" skills")}</span></span></div>`}
+ <div class="toast t2" aria-hidden="true"><span class="au">${esc(ini(p))}</span><span><b>${p.pilot?"Status":"Get it"}</b><span>${esc((p.price||"See site")+" · "+(p.skills||[]).length+" skills")}</span></span></div>`}
 /* Gold Bot: binary rain, mono pills, a dashboard whose chart takes a crosshair and M1/M5/M15 chips */
 function goldScene(v,p){let rain="";for(let i=0;i<14;i++){let s="";for(let j=0;j<18;j++)s+=Math.random()<.5?"0":"1";rain+=`<span style="animation-duration:${(7+Math.random()*7).toFixed(1)}s;animation-delay:-${(Math.random()*7).toFixed(1)}s">${s}</span>`}
  const gb=/gold\s*bot/i.test(p.title||"");HC.tf="M1";

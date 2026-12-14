@@ -10,6 +10,7 @@ Portfolio of AI products I've designed, built and shipped with AI-assisted codin
 |---|---|---|
 | **Gold Bot** | Gold scalping co-pilot for MetaTrader 5. It reads every 1-minute candle and guards each basket with broker-side stops, a daily loss limit and a profit lock. | [Visit site](https://sparkgrid-dev.github.io/goldbot-mt5) |
 | **KPI AI Assistant** | Drop in an Excel file and get a live dashboard, an assistant you can ask out loud, and board-ready reports. Full English and Arabic, offline and encrypted on your PC. | [Visit site](https://sparkgrid-dev.github.io/kpi-ai-assistant) |
+| **KPI Pilot AI** (in pilot) | Web app for UAE teams of 10 to 100. Upload your KPI sheet and get a live scorecard, forecasts, at-risk warnings and board reports in English and Arabic. | [Visit site](https://sparkgrid-dev.github.io/kpi-pilot/) |
 | **Nova Gold Desk** | AI co-pilot that watches gold in MetaTrader 5, explains every setup in plain language and can place the trade for you. | [Visit site](https://sparkgrid-dev.github.io/nova) |
 
 ## About this site
